@@ -12,7 +12,7 @@
 <rect x="450" y="230" width="211" height="78" rx="8"/><rect x="934" y="230" width="184" height="78" rx="8"/><rect x="1168" y="230" width="226" height="78" rx="8"/>
 </g>
 <g text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#162b3e">
-<text x="95" y="106">RGB frame</text><text x="305" y="93">Bounded<tspan x="305" dy="27">fog restoration</tspan></text><text x="535" y="93">Four Swin<tspan x="535" dy="27">stages</tspan></text><text x="777" y="93">Row sampling and<tspan x="777" dy="27">convex scale fusion</tspan></text><text x="1026" y="93">Presence, position<tspan x="1026" dy="27">and scale</tspan></text><text x="1281" y="93">Optional filter and<tspan x="1281" dy="27">reliability score</tspan></text>
+<text x="95" y="106">RGB frame</text><text x="305" y="93">Bounded<tspan x="305" dy="27">fog restoration</tspan></text><text x="535" y="93">Four Swin<tspan x="535" dy="27">stages</tspan></text><text x="777" y="93">Row sampling and<tspan x="777" dy="27">convex scale fusion</tspan></text><text x="1026" y="84">Slot attention<tspan x="1026" dy="22">and readout</tspan><tspan x="1026" dy="22" font-size="16">p, μ, b</tspan></text><text x="1281" y="93">Optional filter and<tspan x="1281" dy="27">reliability score</tspan></text>
 <text x="536" y="203" font-size="17">Estimated transmission</text>
 <text x="555" y="261">Structured<tspan x="555" dy="26">manager proposal</tspan></text><text x="1026" y="261">Schema and policy<tspan x="1026" dy="26">verification</tspan></text><text x="1281" y="261">Offline envelope<tspan x="1281" dy="26">and dispatch plan</tspan></text>
 </g></svg>

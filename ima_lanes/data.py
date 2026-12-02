@@ -9,6 +9,8 @@ from PIL import Image
 import torch
 from torch.utils.data import Dataset
 
+from .annotations import bdd_frames, read_xy_lanes
+
 
 def json_lines(path):
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8-sig").splitlines()
@@ -20,8 +22,10 @@ def save_manifest(path, records):
                           encoding="utf-8")
 
 
-def convert(root, annotation, kind, domain):
+def convert(root, annotation, kind, domain, image_prefix=""):
     root, annotation = Path(root), Path(annotation)
+    if domain == "auto" and kind != "bdd":
+        raise ValueError("Automatic weather assignment is available for BDD100K")
     if kind == "tusimple":
         for row in json_lines(annotation):
             image = row["raw_file"]
@@ -35,25 +39,17 @@ def convert(root, annotation, kind, domain):
                 continue
             image = line.split()[0].lstrip("/")
             label = (root / image).with_suffix(".lines.txt")
-            lanes = []
-            for curve in label.read_text().splitlines():
-                values = list(map(float, curve.split()))
-                lanes.append(list(zip(values[::2], values[1::2], strict=True)))
+            lanes = list(read_xy_lanes(image_path(root, label.relative_to(root))))
             yield dict(image=image, group=Path(image).parent.as_posix(),
                        lanes=lanes, domain=domain)
     elif kind == "bdd":
-        for row in json.loads(annotation.read_text(encoding="utf-8-sig")):
-            lanes = []
-            for label in row.get("labels", []):
-                if label["category"] not in ("lane", "lane marking"):
-                    continue
-                for poly in label.get("poly2d", []):
-                    vertices = poly["vertices"]
-                    if not poly.get("types") or any(t != "L" for t in poly["types"]):
-                        raise ValueError("Convert curved BDD annotations to sampled polylines first")
-                    lanes.append(vertices)
-            yield dict(image=row["name"], group=row.get("videoName") or row["name"],
-                       lanes=lanes, domain=domain)
+        yield from bdd_frames(annotation, domain, image_prefix)
+    elif kind == "foggylane":
+        for row in json_lines(annotation):
+            if ("lanes" in row) == ("annotation" in row):
+                raise ValueError("FoggyLane needs exactly one of lanes or annotation")
+            lanes = row["lanes"] if "lanes" in row else list(read_xy_lanes(image_path(root, row["annotation"])))
+            yield dict(image=row["image"], group=row["group"], lanes=lanes, domain=domain)
     else:
         raise ValueError("unknown source format")
 
@@ -90,6 +86,8 @@ def audit(root, manifests):
 
 
 def targets(lanes, width, height, rows, slots, flip):
+    if min(width, height) < 2:
+        raise ValueError("Lane geometry requires at least two pixels per image axis")
     curves = []
     for lane in lanes:
         pts = np.asarray(lane, dtype=np.float64)

@@ -5,6 +5,8 @@ from torch import nn
 from torch.nn import functional as F
 from torchvision.models.swin_transformer import SwinTransformer, swin_t
 
+from .spatial import SpatialHead, spatial_loss
+
 
 def resize(x, size):
     return F.interpolate(x, size=size, mode="bilinear", align_corners=False)
@@ -65,11 +67,16 @@ class RowLaneNet(nn.Module):
             nn.init.zeros_(score.bias)
         if not cfg["adaptive_fusion"]:
             self.score.requires_grad_(False)
-        self.head = nn.Sequential(
-            nn.Conv1d(width, width, 3, padding=1), nn.GELU(),
-            nn.Conv1d(width, cfg["slots"] * 3, 1),
-        )
-        if not cfg["learn_scale"]:
+        self.horizontal_bins = cfg.get("horizontal_bins", 8)
+        self.spatial = cfg.get("decoder", "moments") == "spatial"
+        if self.spatial:
+            self.head = SpatialHead(width, cfg["slots"], self.horizontal_bins)
+        else:
+            self.head = nn.Sequential(
+                nn.Conv1d(width, width, 3, padding=1), nn.GELU(),
+                nn.Conv1d(width, cfg["slots"] * 3, 1),
+            )
+        if not self.spatial and not cfg["learn_scale"]:
             with torch.no_grad():
                 self.head[-1].weight[2::3].zero_()
                 self.head[-1].bias[2::3].zero_()
@@ -82,7 +89,7 @@ class RowLaneNet(nn.Module):
         # Grid coordinates use pixel endpoints. Horizontal locations are retained
         # in a fixed number of spatial bins, then mixed with a shared projection.
         y = 2 * self.rows - 1
-        x = torch.linspace(-1, 1, 8, device=feature.device, dtype=feature.dtype)
+        x = torch.linspace(-1, 1, self.horizontal_bins, device=feature.device, dtype=feature.dtype)
         yy, xx = torch.meshgrid(y.to(feature.dtype), x, indexing="ij")
         grid = torch.stack((xx, yy), -1).expand(feature.shape[0], -1, -1, -1)
         return F.grid_sample(feature, grid, align_corners=True, padding_mode="border")
@@ -111,17 +118,21 @@ class RowLaneNet(nn.Module):
         else:
             weights = visibility.new_full((image.shape[0], 4, len(self.rows)), 0.25)
         pooled = sum(feature * weights[:, i:i+1, :, None] for i, feature in enumerate(levels))
-        # Distinct scalar position moments preserve horizontal evidence.
-        x = torch.linspace(-1, 1, pooled.shape[-1], device=pooled.device, dtype=pooled.dtype)
-        split = pooled.shape[1] // 2
-        row_features = torch.cat((pooled[:, :split].mean(-1), (pooled[:, split:] * x).mean(-1)), 1)
-        raw = self.head(row_features).reshape(image.shape[0], self.cfg["slots"], 3, -1)
-        z, x_raw, b_raw = raw.unbind(dim=2)
+        spatial_logits = None
+        if self.spatial:
+            z, location, b_raw, spatial_logits = self.head(pooled)
+        else:
+            x = torch.linspace(-1, 1, pooled.shape[-1], device=pooled.device, dtype=pooled.dtype)
+            split = pooled.shape[1] // 2
+            row_features = torch.cat((pooled[:, :split].mean(-1), (pooled[:, split:] * x).mean(-1)), 1)
+            raw = self.head(row_features).reshape(image.shape[0], self.cfg["slots"], 3, -1)
+            z, x_raw, b_raw = raw.unbind(dim=2)
+            location = x_raw.sigmoid()
         scale = 0.005 + 0.145 * b_raw.sigmoid()
         if not self.cfg["learn_scale"]:
             scale = torch.full_like(scale, 0.04)
-        return dict(logits=z, x=x_raw.sigmoid(), scale=scale, transmission=transmission,
-                    enhanced=enhanced, air=air, weights=weights)
+        return dict(logits=z, x=location, scale=scale, transmission=transmission,
+                    enhanced=enhanced, air=air, weights=weights, spatial_logits=spatial_logits)
 
 
 def objective(pred, batch):
@@ -131,6 +142,8 @@ def objective(pred, batch):
     position = ((pred["x"] - batch["x"]).abs() / pred["scale"] + (2 * pred["scale"]).log())
     geometry = (position * mask).sum() / mask.sum().clamp(min=1)
     total = presence + 0.25 * geometry
+    if pred.get("spatial_logits") is not None:
+        total = total + spatial_loss(pred, batch)
     if pred["air"] is not None:
         paired = batch["paired"]
         count = paired.sum().clamp(min=1)

@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 import torch
 from torch.utils.data import DataLoader
 
+from .config import validate
 from .data import LaneData, audit, image_tensor, json_lines
 from .metrics import frame_counts, summarize
 from .model import RowLaneNet, objective
@@ -31,6 +32,7 @@ def write_json(path, value):
 
 
 def train(cfg, root, manifests, run, device):
+    validate(cfg)
     seed_runtime(cfg)
     records = {name: json_lines(path) for name, path in manifests.items()}
     audit(Path(root), records)
@@ -86,6 +88,7 @@ def train(cfg, root, manifests, run, device):
 def restore_checkpoint(checkpoint, device):
     saved = torch.load(checkpoint, map_location=device, weights_only=True)
     cfg = saved["configuration"]
+    validate(cfg)
     seed_runtime(cfg)
     model = RowLaneNet(cfg).to(device)
     model.load_state_dict(saved["weights"])

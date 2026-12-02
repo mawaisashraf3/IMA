@@ -1,0 +1,105 @@
+{
+  "source_reference": "https://github.com/TuSimple/tusimple-benchmark/issues/3",
+  "selection": "First 8 March 13 labels for training, first 4 June 1 labels for validation, first 4 official test labels for testing",
+  "train": {
+    "labels_url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Flabel_data_0313.json",
+    "labels_sha256": "e2303153417da4d6dc40b71877294b01770f27377ef8a7881bfc01ecac303e05",
+    "canonical_manifest_sha256": "739228e4f6be0dd126abed2ff15f0458125b375c87cfe794735bd0b713bd5c42",
+    "frames": [
+      {
+        "image": "clips/0313-1/6040/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F6040%2F20.jpg",
+        "sha256": "56675543d579c933ea87578096e0daffb148b91c8251b95f1ba46902779dba14"
+      },
+      {
+        "image": "clips/0313-1/5320/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F5320%2F20.jpg",
+        "sha256": "fe5224050f31eaa2202b691603b3d7855d97a120776cb5e9b2ee4d5c922e5616"
+      },
+      {
+        "image": "clips/0313-1/23700/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F23700%2F20.jpg",
+        "sha256": "25ab900ad53ee30a34fb8e5609ce86e84f0d1625c5d200c488b1cf753a6ff2c5"
+      },
+      {
+        "image": "clips/0313-1/51660/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F51660%2F20.jpg",
+        "sha256": "5d1b9ddb4f63b4e8369d71a66af032e42b0bee64f669e01b6cf7c08a8d66c88a"
+      },
+      {
+        "image": "clips/0313-1/25680/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F25680%2F20.jpg",
+        "sha256": "5adce83ee166aaaea02a0a4cb6aa2c9c8dcdad037471f43218e653c2e507cfe0"
+      },
+      {
+        "image": "clips/0313-1/36000/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F36000%2F20.jpg",
+        "sha256": "0a3105c8062fbb511047a8e63269c17c0a5c64716f44fa29f5e4d1c80468d6fd"
+      },
+      {
+        "image": "clips/0313-1/9460/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F9460%2F20.jpg",
+        "sha256": "76d07e8ee7534c83cd4a1b88fac12dbc34554a98760113c14cbe45abe83611f0"
+      },
+      {
+        "image": "clips/0313-1/6180/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0313-1%2F6180%2F20.jpg",
+        "sha256": "4443f40f7394d4891b8c85a5ac4a727c4f8f41ea5cceb9f0ee433535cac67398"
+      }
+    ]
+  },
+  "val": {
+    "labels_url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Flabel_data_0601.json",
+    "labels_sha256": "e03125d632cb4bf230335e3a61076d23412210f91d097c7514bb0e2d96e0cc52",
+    "canonical_manifest_sha256": "ad708e99ca9ee26aa4aa0ad8ae04dc20ae24be07c07da2dea7f84e7677574639",
+    "frames": [
+      {
+        "image": "clips/0601/1494453497604532231/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0601%2F1494453497604532231%2F20.jpg",
+        "sha256": "f25821ef3e1c2859eeafb0ebc5048b342623c237127037101e71c7341fb9988e"
+      },
+      {
+        "image": "clips/0601/1494453503601902751/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0601%2F1494453503601902751%2F20.jpg",
+        "sha256": "eeb394845c24695f45d7ec437bc80dd5a7b94021c6ad8cfbed8bfa0139ec7ad8"
+      },
+      {
+        "image": "clips/0601/1494453509599288720/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0601%2F1494453509599288720%2F20.jpg",
+        "sha256": "838afd0e4b7f31c86893f67bd0751410abebd9a8abc56551b2dd1a1f2515c95e"
+      },
+      {
+        "image": "clips/0601/1494453515596795530/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftrain_set%2Fclips%2F0601%2F1494453515596795530%2F20.jpg",
+        "sha256": "84ed438c8a1ace531d021d4914f43dd9aa858fa74938492dbbed976065a4438f"
+      }
+    ]
+  },
+  "test": {
+    "labels_url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftest_label.json",
+    "labels_sha256": "1a28ce30011e9e52b7ed738bf720c4171049b2fcc3655a141acd65a1ae60b957",
+    "canonical_manifest_sha256": "c93c95b64346af903f21dbe7d60de83c9efc6fd051994e9dda20d1fa5f36bf7e",
+    "frames": [
+      {
+        "image": "clips/0530/1492626760788443246_0/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftest_set%2Fclips%2F0530%2F1492626760788443246_0%2F20.jpg",
+        "sha256": "7023e2d9767856a24c0e97951cde2563aef808cd742dbcfbdc2edab47dfc2dca"
+      },
+      {
+        "image": "clips/0530/1492627171538356342_0/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftest_set%2Fclips%2F0530%2F1492627171538356342_0%2F20.jpg",
+        "sha256": "5e2f4378a584e67c61d7233e9ca2a3792160eb8fedf8bba992ff4f1bc6ea4904"
+      },
+      {
+        "image": "clips/0530/1492627288467128445_0/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftest_set%2Fclips%2F0530%2F1492627288467128445_0%2F20.jpg",
+        "sha256": "e2ac07ce0fd8148c2b7fb0535642ff51935fe255520908ee4a4a838e09256fd9"
+      },
+      {
+        "image": "clips/0530/1492626397007603377_0/20.jpg",
+        "url": "https://api.kaggle.com/v1/datasets/download/manideep1108/tusimple/TUSimple%2Ftest_set%2Fclips%2F0530%2F1492626397007603377_0%2F20.jpg",
+        "sha256": "f7c5c8d4846595a0ce75fc280eb4d17d8b8f0f8f445382ec92e9c065dac3740f"
+      }
+    ]
+  }
+}

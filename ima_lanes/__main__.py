@@ -11,11 +11,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
     cmd = subs.add_parser("convert")
-    cmd.add_argument("kind", choices=("tusimple", "culane", "bdd"))
+    cmd.add_argument("kind", choices=("tusimple", "culane", "bdd", "foggylane"))
     cmd.add_argument("root")
     cmd.add_argument("annotation")
     cmd.add_argument("output")
-    cmd.add_argument("--domain", choices=("clear", "adverse"), required=True)
+    cmd.add_argument("--domain", choices=("clear", "adverse", "auto"), required=True)
+    cmd.add_argument("--image-prefix", default="", help="BDD100K image directory relative to the root")
     cmd = subs.add_parser("train")
     for arg in ("config", "root", "train", "val", "run"):
         cmd.add_argument(arg)
@@ -48,7 +49,8 @@ def main():
     elif args.command == "convert":
         from .data import convert, save_manifest
 
-        save_manifest(args.output, convert(args.root, args.annotation, args.kind, args.domain))
+        save_manifest(args.output, convert(args.root, args.annotation, args.kind, args.domain,
+                                         args.image_prefix))
     else:
         from .experiment import evaluate, predict, train
 

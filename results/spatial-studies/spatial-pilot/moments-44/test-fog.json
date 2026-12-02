@@ -1,0 +1,87 @@
+{
+  "metrics": {
+    "tp": 3,
+    "fp": 13,
+    "fn": 12,
+    "precision": 0.1875,
+    "recall": 0.2,
+    "f1": 0.1935483870967742
+  },
+  "frames": 4,
+  "ordered_slot_mae": 0.11246243119239807,
+  "mean_reliability": 0.12127793114632368,
+  "empirical_within_one_scale": 0.5263157894736842,
+  "latency_ms_p50": 112.29255000034755,
+  "latency_ms_p95": 495.1149149994761,
+  "latency_scope": "model and NumPy decode, preloaded batch one, three warm-ups",
+  "parameters": 584203,
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 8,
+    "channels": 24,
+    "decoder": "moments",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 45,
+    "batch_size": 2,
+    "lr": 0.001,
+    "seed": 44,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5
+  },
+  "selected_epoch": 42,
+  "device": "cpu",
+  "synthetic_fog_stress": true,
+  "per_frame": [
+    {
+      "image": "clips/0530/1492626760788443246_0/20.jpg",
+      "group": "clips/0530/1492626760788443246_0",
+      "counts": [
+        1,
+        3,
+        3
+      ],
+      "labeled_rows": 43,
+      "abs_error": 7.103845119476318
+    },
+    {
+      "image": "clips/0530/1492627171538356342_0/20.jpg",
+      "group": "clips/0530/1492627171538356342_0",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 47,
+      "abs_error": 3.114018201828003
+    },
+    {
+      "image": "clips/0530/1492627288467128445_0/20.jpg",
+      "group": "clips/0530/1492627288467128445_0",
+      "counts": [
+        1,
+        3,
+        3
+      ],
+      "labeled_rows": 44,
+      "abs_error": 3.5955257415771484
+    },
+    {
+      "image": "clips/0530/1492626397007603377_0/20.jpg",
+      "group": "clips/0530/1492626397007603377_0",
+      "counts": [
+        1,
+        3,
+        2
+      ],
+      "labeled_rows": 37,
+      "abs_error": 5.417686939239502
+    }
+  ]
+}

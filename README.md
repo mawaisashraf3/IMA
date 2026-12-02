@@ -1,9 +1,9 @@
-# Row structured lane detection and dispatch advisory
+# Spatial attention for lane detection and dispatch advisory
 
-This repository implements a four-scale Swin lane detector that predicts a presence
-score, horizontal position and Laplace error scale on a fixed row grid. An optional
-temporal filter uses that scale to weight observations. The offline advisory example
-maps fresh evidence to a dispatch envelope and checks structured proposals against it.
+This project implements bounded restoration, four-stage Swin encoding, adaptive row
+fusion and slot-conditioned lateral attention. It estimates position from a horizontal
+distribution and reads out presence and Laplace scale. Optional tracking weights
+observations using that scale. An offline dispatcher verifies structured restrictions.
 
 In a real-image CPU pilot with 8 training, 4 validation and 4 test frames, the compact
 model matched **0 of 15** test lanes under the common-grid score. The pilot verifies
@@ -27,7 +27,29 @@ python -m unittest discover -s tests
 For CUDA, install the matching torch/torchvision wheels for the device and
 pass `--device cuda` to training, evaluation and prediction.
 
-## Prepare the data and reproduce the pilot
+## Reproduce the paired studies
+
+The dataset downloaders record source paths, hashes and selection seeds. Apply the
+respective benchmark terms. The loaders also accept local annotated archives.
+`--system-curl` uses the operating system TLS trust store if the Python trust store
+cannot reach the mirror.
+
+```console
+python -m scripts.prepare_tusimple_subset data/tusimple-expanded --counts 48 16 24
+python -m scripts.prepare_bdd_subset data/bdd-pilot
+python -m scripts.prepare_culane_subset data/culane-pilot --system-curl
+python -m scripts.spatial_study configs/tusimple-expanded.json data/tusimple-expanded data/tusimple-expanded/ima-train.jsonl data/tusimple-expanded/ima-val.jsonl data/tusimple-expanded/ima-test.jsonl runs/tusimple-expanded
+python -m scripts.spatial_study configs/bdd-pilot.json data/bdd-pilot data/bdd-pilot/ima-train.jsonl data/bdd-pilot/ima-val.jsonl data/bdd-pilot/ima-test.jsonl runs/bdd-pilot
+python -m scripts.spatial_study configs/spatial-pilot.json data/tusimple data/tusimple/ima-train.jsonl data/tusimple/ima-val.jsonl data/tusimple/ima-test.jsonl runs/spatial-pilot --seeds 42 43 44
+python -m scripts.plot_spatial_study runs figures/paired-decoder-results.png
+```
+
+Each run trains a spatial and moment readout at the same bin count, backbone,
+and seed. It saves a best-validation checkpoint, training history and validation
+and held-out metrics. See the [equation map](docs/equation-map.md),
+[dataset guide](docs/data.md) and [results](results/README.md).
+
+## Reproduce the original 16-frame pilot
 
 The prior project supplies a digest-checked 16-frame downloader. Execute it
 from a checkout of Civil-Engg that contains the script, keeping the dataset

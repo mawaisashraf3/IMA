@@ -1,0 +1,307 @@
+{
+  "metrics": {
+    "tp": 2,
+    "fp": 143,
+    "fn": 85,
+    "precision": 0.013793103448275862,
+    "recall": 0.022988505747126436,
+    "f1": 0.017241379310344827
+  },
+  "frames": 24,
+  "ordered_slot_mae": 0.16655683517456055,
+  "mean_reliability": 0.0883820541203022,
+  "empirical_within_one_scale": 0.3946322067594433,
+  "latency_ms_p50": 42.39705000054528,
+  "latency_ms_p95": 221.46516000002515,
+  "latency_scope": "model and NumPy decode, preloaded batch one, three warm-ups",
+  "parameters": 584203,
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 8,
+    "channels": 24,
+    "decoder": "moments",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 14,
+    "batch_size": 4,
+    "lr": 0.001,
+    "seed": 42,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5
+  },
+  "selected_epoch": 3,
+  "device": "cpu",
+  "synthetic_fog_stress": false,
+  "per_frame": [
+    {
+      "image": "clips/0530/1492626356032639684_0/20.jpg",
+      "group": "clips/0530/1492626356032639684_0",
+      "counts": [
+        0,
+        5,
+        3
+      ],
+      "labeled_rows": 38,
+      "abs_error": 9.852742195129395
+    },
+    {
+      "image": "clips/0530/1492626363029955539_0/20.jpg",
+      "group": "clips/0530/1492626363029955539_0",
+      "counts": [
+        0,
+        4,
+        3
+      ],
+      "labeled_rows": 36,
+      "abs_error": 10.759208679199219
+    },
+    {
+      "image": "clips/0530/1492626698824699002_0/20.jpg",
+      "group": "clips/0530/1492626698824699002_0",
+      "counts": [
+        0,
+        8,
+        3
+      ],
+      "labeled_rows": 39,
+      "abs_error": 8.400199890136719
+    },
+    {
+      "image": "clips/0530/1492626554912480501_0/20.jpg",
+      "group": "clips/0530/1492626554912480501_0",
+      "counts": [
+        0,
+        8,
+        3
+      ],
+      "labeled_rows": 37,
+      "abs_error": 6.776284694671631
+    },
+    {
+      "image": "clips/0530/1492626783777220274_0/20.jpg",
+      "group": "clips/0530/1492626783777220274_0",
+      "counts": [
+        0,
+        7,
+        4
+      ],
+      "labeled_rows": 44,
+      "abs_error": 9.137821197509766
+    },
+    {
+      "image": "clips/0530/1492626636862465790_0/20.jpg",
+      "group": "clips/0530/1492626636862465790_0",
+      "counts": [
+        0,
+        7,
+        3
+      ],
+      "labeled_rows": 39,
+      "abs_error": 7.419151782989502
+    },
+    {
+      "image": "clips/0530/1492626510939139979_0/20.jpg",
+      "group": "clips/0530/1492626510939139979_0",
+      "counts": [
+        0,
+        7,
+        3
+      ],
+      "labeled_rows": 40,
+      "abs_error": 8.808807373046875
+    },
+    {
+      "image": "clips/0530/1492626756789374886_0/20.jpg",
+      "group": "clips/0530/1492626756789374886_0",
+      "counts": [
+        0,
+        6,
+        4
+      ],
+      "labeled_rows": 43,
+      "abs_error": 7.563313961029053
+    },
+    {
+      "image": "clips/0531/1492626674406553912/20.jpg",
+      "group": "clips/0531/1492626674406553912",
+      "counts": [
+        0,
+        6,
+        3
+      ],
+      "labeled_rows": 39,
+      "abs_error": 5.841401100158691
+    },
+    {
+      "image": "clips/0531/1492626724445214242/20.jpg",
+      "group": "clips/0531/1492626724445214242",
+      "counts": [
+        0,
+        6,
+        3
+      ],
+      "labeled_rows": 38,
+      "abs_error": 6.3133721351623535
+    },
+    {
+      "image": "clips/0531/1492626806192769618/20.jpg",
+      "group": "clips/0531/1492626806192769618",
+      "counts": [
+        0,
+        7,
+        3
+      ],
+      "labeled_rows": 35,
+      "abs_error": 5.481962203979492
+    },
+    {
+      "image": "clips/0531/1492627006406286891/20.jpg",
+      "group": "clips/0531/1492627006406286891",
+      "counts": [
+        0,
+        5,
+        4
+      ],
+      "labeled_rows": 45,
+      "abs_error": 3.080054998397827
+    },
+    {
+      "image": "clips/0531/1492627317650154687/20.jpg",
+      "group": "clips/0531/1492627317650154687",
+      "counts": [
+        0,
+        5,
+        4
+      ],
+      "labeled_rows": 45,
+      "abs_error": 4.017416000366211
+    },
+    {
+      "image": "clips/0531/1492627337937131941/20.jpg",
+      "group": "clips/0531/1492627337937131941",
+      "counts": [
+        0,
+        5,
+        4
+      ],
+      "labeled_rows": 47,
+      "abs_error": 3.452850818634033
+    },
+    {
+      "image": "clips/0531/1492627476056061974/20.jpg",
+      "group": "clips/0531/1492627476056061974",
+      "counts": [
+        0,
+        6,
+        3
+      ],
+      "labeled_rows": 33,
+      "abs_error": 2.2441458702087402
+    },
+    {
+      "image": "clips/0531/1492627610474600372/20.jpg",
+      "group": "clips/0531/1492627610474600372",
+      "counts": [
+        1,
+        5,
+        2
+      ],
+      "labeled_rows": 40,
+      "abs_error": 5.922793388366699
+    },
+    {
+      "image": "clips/0531/1492626271917313999/20.jpg",
+      "group": "clips/0531/1492626271917313999",
+      "counts": [
+        1,
+        5,
+        2
+      ],
+      "labeled_rows": 35,
+      "abs_error": 2.2107152938842773
+    },
+    {
+      "image": "clips/0601/1494452419576967330/20.jpg",
+      "group": "clips/0601/1494452419576967330",
+      "counts": [
+        0,
+        7,
+        5
+      ],
+      "labeled_rows": 52,
+      "abs_error": 9.9022855758667
+    },
+    {
+      "image": "clips/0601/1494452429573891499/20.jpg",
+      "group": "clips/0601/1494452429573891499",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 50,
+      "abs_error": 3.598710298538208
+    },
+    {
+      "image": "clips/0601/1494452479551432295/20.jpg",
+      "group": "clips/0601/1494452479551432295",
+      "counts": [
+        0,
+        7,
+        5
+      ],
+      "labeled_rows": 50,
+      "abs_error": 10.16551399230957
+    },
+    {
+      "image": "clips/0601/1494452533527068961/20.jpg",
+      "group": "clips/0601/1494452533527068961",
+      "counts": [
+        0,
+        6,
+        5
+      ],
+      "labeled_rows": 51,
+      "abs_error": 13.078683853149414
+    },
+    {
+      "image": "clips/0601/1494452543522697027/20.jpg",
+      "group": "clips/0601/1494452543522697027",
+      "counts": [
+        0,
+        6,
+        5
+      ],
+      "labeled_rows": 50,
+      "abs_error": 13.192164421081543
+    },
+    {
+      "image": "clips/0601/1494452561514740325/20.jpg",
+      "group": "clips/0601/1494452561514740325",
+      "counts": [
+        0,
+        6,
+        4
+      ],
+      "labeled_rows": 43,
+      "abs_error": 8.007594108581543
+    },
+    {
+      "image": "clips/0601/1494452575508621410/20.jpg",
+      "group": "clips/0601/1494452575508621410",
+      "counts": [
+        0,
+        5,
+        3
+      ],
+      "labeled_rows": 37,
+      "abs_error": 2.328981637954712
+    }
+  ]
+}

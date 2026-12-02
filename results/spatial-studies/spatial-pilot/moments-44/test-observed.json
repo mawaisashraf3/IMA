@@ -1,0 +1,87 @@
+{
+  "metrics": {
+    "tp": 2,
+    "fp": 14,
+    "fn": 13,
+    "precision": 0.125,
+    "recall": 0.13333333333333333,
+    "f1": 0.12903225806451613
+  },
+  "frames": 4,
+  "ordered_slot_mae": 0.10943766683340073,
+  "mean_reliability": 0.11862711701542139,
+  "empirical_within_one_scale": 0.5730994152046783,
+  "latency_ms_p50": 43.58684999988327,
+  "latency_ms_p95": 73.55263500016916,
+  "latency_scope": "model and NumPy decode, preloaded batch one, three warm-ups",
+  "parameters": 584203,
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 8,
+    "channels": 24,
+    "decoder": "moments",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 45,
+    "batch_size": 2,
+    "lr": 0.001,
+    "seed": 44,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5
+  },
+  "selected_epoch": 42,
+  "device": "cpu",
+  "synthetic_fog_stress": false,
+  "per_frame": [
+    {
+      "image": "clips/0530/1492626760788443246_0/20.jpg",
+      "group": "clips/0530/1492626760788443246_0",
+      "counts": [
+        1,
+        3,
+        3
+      ],
+      "labeled_rows": 43,
+      "abs_error": 6.439746856689453
+    },
+    {
+      "image": "clips/0530/1492627171538356342_0/20.jpg",
+      "group": "clips/0530/1492627171538356342_0",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 47,
+      "abs_error": 2.7437071800231934
+    },
+    {
+      "image": "clips/0530/1492627288467128445_0/20.jpg",
+      "group": "clips/0530/1492627288467128445_0",
+      "counts": [
+        1,
+        3,
+        3
+      ],
+      "labeled_rows": 44,
+      "abs_error": 3.6564719676971436
+    },
+    {
+      "image": "clips/0530/1492626397007603377_0/20.jpg",
+      "group": "clips/0530/1492626397007603377_0",
+      "counts": [
+        0,
+        4,
+        3
+      ],
+      "labeled_rows": 37,
+      "abs_error": 5.873916149139404
+    }
+  ]
+}

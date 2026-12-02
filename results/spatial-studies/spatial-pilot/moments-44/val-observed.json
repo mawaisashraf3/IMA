@@ -1,0 +1,87 @@
+{
+  "metrics": {
+    "tp": 2,
+    "fp": 14,
+    "fn": 15,
+    "precision": 0.125,
+    "recall": 0.11764705882352941,
+    "f1": 0.12121212121212122
+  },
+  "frames": 4,
+  "ordered_slot_mae": 0.05703850835561752,
+  "mean_reliability": 0.11929404269903898,
+  "empirical_within_one_scale": 0.7419354838709677,
+  "latency_ms_p50": 41.152250000322965,
+  "latency_ms_p95": 46.11004000053072,
+  "latency_scope": "model and NumPy decode, preloaded batch one, three warm-ups",
+  "parameters": 584203,
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 8,
+    "channels": 24,
+    "decoder": "moments",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 45,
+    "batch_size": 2,
+    "lr": 0.001,
+    "seed": 44,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5
+  },
+  "selected_epoch": 42,
+  "device": "cpu",
+  "synthetic_fog_stress": false,
+  "per_frame": [
+    {
+      "image": "clips/0601/1494453497604532231/20.jpg",
+      "group": "clips/0601/1494453497604532231",
+      "counts": [
+        1,
+        3,
+        3
+      ],
+      "labeled_rows": 45,
+      "abs_error": 2.3119359016418457
+    },
+    {
+      "image": "clips/0601/1494453503601902751/20.jpg",
+      "group": "clips/0601/1494453503601902751",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 46,
+      "abs_error": 2.889627695083618
+    },
+    {
+      "image": "clips/0601/1494453509599288720/20.jpg",
+      "group": "clips/0601/1494453509599288720",
+      "counts": [
+        1,
+        3,
+        3
+      ],
+      "labeled_rows": 47,
+      "abs_error": 2.4934184551239014
+    },
+    {
+      "image": "clips/0601/1494453515596795530/20.jpg",
+      "group": "clips/0601/1494453515596795530",
+      "counts": [
+        0,
+        4,
+        5
+      ],
+      "labeled_rows": 48,
+      "abs_error": 2.9141807556152344
+    }
+  ]
+}

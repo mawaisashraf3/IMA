@@ -1,0 +1,87 @@
+{
+  "metrics": {
+    "tp": 0,
+    "fp": 16,
+    "fn": 17,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "frames": 4,
+  "ordered_slot_mae": 0.09076842665672302,
+  "mean_reliability": 0.02601298433728516,
+  "empirical_within_one_scale": 0.8279569892473119,
+  "latency_ms_p50": 42.79225000027509,
+  "latency_ms_p95": 46.445855000092706,
+  "latency_scope": "model and NumPy decode, preloaded batch one, three warm-ups",
+  "parameters": 585837,
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 8,
+    "channels": 24,
+    "decoder": "spatial",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 45,
+    "batch_size": 2,
+    "lr": 0.001,
+    "seed": 42,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5
+  },
+  "selected_epoch": 35,
+  "device": "cpu",
+  "synthetic_fog_stress": false,
+  "per_frame": [
+    {
+      "image": "clips/0601/1494453497604532231/20.jpg",
+      "group": "clips/0601/1494453497604532231",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 45,
+      "abs_error": 3.825434923171997
+    },
+    {
+      "image": "clips/0601/1494453503601902751/20.jpg",
+      "group": "clips/0601/1494453503601902751",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 46,
+      "abs_error": 3.898242473602295
+    },
+    {
+      "image": "clips/0601/1494453509599288720/20.jpg",
+      "group": "clips/0601/1494453509599288720",
+      "counts": [
+        0,
+        4,
+        4
+      ],
+      "labeled_rows": 47,
+      "abs_error": 4.475785732269287
+    },
+    {
+      "image": "clips/0601/1494453515596795530/20.jpg",
+      "group": "clips/0601/1494453515596795530",
+      "counts": [
+        0,
+        4,
+        5
+      ],
+      "labeled_rows": 48,
+      "abs_error": 4.683464050292969
+    }
+  ]
+}

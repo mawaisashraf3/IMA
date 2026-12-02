@@ -28,6 +28,10 @@ def main():
     cmd.add_argument("--device", default="cpu")
     cmd.add_argument("--stress", action="store_true")
     cmd.add_argument("--overlays")
+    cmd = subs.add_parser("operating-point", help="select a cutoff on validation and compare on holdout")
+    for arg in ("checkpoint", "root", "val", "test", "output"):
+        cmd.add_argument(arg)
+    cmd.add_argument("--device", default="cpu")
     cmd = subs.add_parser("predict")
     cmd.add_argument("checkpoint")
     cmd.add_argument("output")
@@ -51,6 +55,12 @@ def main():
 
         save_manifest(args.output, convert(args.root, args.annotation, args.kind, args.domain,
                                          args.image_prefix))
+    elif args.command == "operating-point":
+        from .operating import compare_operating_points
+
+        result = compare_operating_points(args.checkpoint, args.root, args.val, args.test,
+                                          args.output, args.device)
+        print(json.dumps(result['test'], indent=2))
     else:
         from .experiment import evaluate, predict, train
 

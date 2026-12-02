@@ -1,6 +1,6 @@
 # Code-to-equation map
 
-The equation numbers follow the revised article. [Model notes](model.md) give further parameters for the shared backbone, filter and dispatch example.
+The equation numbers follow R2. [Model notes](model.md) give further parameters for the shared backbone, filter and dispatch example. Equation (32) maps to `operating.compare_operating_points` and `choose_threshold`. The code maximizes pooled validation F1 over 19 cutoffs, resolves ties by distance to 0.50 and then by greater cutoff, and freezes the selection before evaluating the holdout.
 
 | Equations | Implementation | Operation and constraints |
 | --- | --- | --- |

@@ -2,6 +2,10 @@
 
 IMA is a Python research implementation for estimating visible lane boundaries from road images, tracking the estimates in short clips, and evaluating a finite offline dispatch policy. It studies two questions. Does retaining horizontal feature structure improve an ordered lane readout? How much does the selected presence cutoff change instance matching when the learned coordinates are fixed?
 
+[R3 extended experiments](docs/r3-experiments.md) add longer training, epoch-level accuracy and objective traces, held-out comparisons, row confusion matrices and uncertainty coverage. The [archived R3 records](results/r3) regenerate the publication figures independently of model training.
+
+[R4 structured support](docs/r4-experiments.md) adds linear-time interval decoding, validation-only profile selection, checkpoint-bound inference and 72-epoch experiments on enlarged TuSimple and BDD100K partitions. The [R4 records](results/r4) contain all candidate scores and the independent same-cutoff controls.
+
 [Method](#method) · [Installation](#installation) · [Data](#datasets-and-splits) · [Training](#training-validation-and-testing) · [Inference](#inference-and-dispatch) · [Results](#experimental-evidence) · [Repository map](#repository-map) · [Troubleshooting](#troubleshooting) · [Citation](#citation)
 
 ![Architecture of the spatial lane decoder and offline dispatch model](figures/architecture.svg)

@@ -47,24 +47,37 @@ def train(cfg, root, manifests, run, device):
     })
     model = RowLaneNet(cfg).to(device)
     optimiser = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=0.01)
-    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimiser, T_max=cfg["epochs"])
+    warmup = cfg.get("warmup_epochs", 0)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimiser, T_max=cfg["epochs"] - warmup)
+    if warmup:
+        ramp = torch.optim.lr_scheduler.LinearLR(optimiser, start_factor=0.2, total_iters=warmup)
+        schedule = torch.optim.lr_scheduler.SequentialLR(optimiser, [ramp, schedule], milestones=[warmup])
     datasets = {key: LaneData(root, records[key], cfg, training=(key == "train"))
                 for key in ("train", "val")}
     loaders = {key: DataLoader(data, batch_size=cfg["batch_size"], shuffle=(key == "train"),
                                generator=torch.Generator().manual_seed(cfg["seed"]))
                for key, data in datasets.items()}
     best = float("inf")
+    updates = 0
     for epoch in range(cfg["epochs"]):
         epoch_results = {}
+        learning_rate = optimiser.param_groups[0]["lr"]
         datasets["train"].epoch = epoch
         for key, loader in loaders.items():
             training = key == "train"
             model.train(training)
             total = 0.0
+            confusion = torch.zeros(4, dtype=torch.int64, device=device)
             with torch.set_grad_enabled(training):
                 for batch in loader:
                     batch = {k: v.to(device) if isinstance(v, torch.Tensor) else v for k, v in batch.items()}
-                    loss = objective(model(batch["image"]), batch)
+                    output = model(batch["image"])
+                    loss = objective(output, batch)
+                    if cfg.get("row_metrics"):
+                        truth = batch["mask"]
+                        present = output["logits"].detach() >= 0
+                        confusion += torch.stack(((~truth & ~present).sum(), (~truth & present).sum(),
+                                                  (truth & ~present).sum(), (truth & present).sum()))
                     if not torch.isfinite(loss):
                         raise FloatingPointError(f"Nonfinite loss at epoch {epoch + 1} ({key})")
                     if training:
@@ -72,11 +85,19 @@ def train(cfg, root, manifests, run, device):
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
                         optimiser.step()
+                        updates += 1
                     total += loss.item() * len(batch["image"])
             epoch_results[key] = total / len(datasets[key])
+            if cfg.get("row_metrics"):
+                tn, fp, fn, tp = confusion.tolist()
+                epoch_results[f"{key}_row_accuracy"] = (tp + tn) / (tp + tn + fp + fn)
+                epoch_results[f"{key}_row_balanced_accuracy"] = (
+                    (tp / (tp + fn) + tn / (tn + fp)) / 2 if tp + fn and tn + fp else None
+                )
         schedule.step()
         with (run / "history.jsonl").open("a", encoding="utf-8") as log:
-            print(json.dumps({"epoch": epoch + 1, **epoch_results}), file=log)
+            print(json.dumps({"epoch": epoch + 1, "updates": updates, "learning_rate": learning_rate,
+                              **epoch_results}), file=log)
         if epoch_results["val"] < best:
             best = epoch_results["val"]
             temp = run / "best.tmp"
@@ -165,8 +186,16 @@ def evaluate(checkpoint, root, manifest, out, device, stress=False, overlays=Non
 
 
 @torch.inference_mode()
-def predict(checkpoint, paths, out, device, dt=None, overlays=None):
+def predict(checkpoint, paths, out, device, dt=None, overlays=None, support_profile=None):
     model, _ = restore_checkpoint(checkpoint, device)
+    profile = None
+    if support_profile is not None:
+        from .structured import contiguous_support
+
+        payload = json.loads(Path(support_profile).read_bytes())
+        if payload["checkpoint_sha256"] != hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest():
+            raise ValueError("The structured support profile was selected for different checkpoint bytes")
+        profile = payload["selected"]
     tracker = RowTracker((model.cfg["slots"], model.cfg["rows"])) if dt is not None else None
     rows = model.rows.cpu().numpy()
     if overlays:
@@ -175,9 +204,11 @@ def predict(checkpoint, paths, out, device, dt=None, overlays=None):
     for i, path in enumerate(paths):
         image = image_tensor(path, model.cfg)
         x, prob, scale, valid = decode(model(image[None].to(device)))
+        if profile is not None:
+            valid = contiguous_support(prob, x, scale, profile["threshold"], profile["scale_penalty"])
         fresh = valid
         if tracker is not None:
-            x, fresh = tracker.step(x, prob, scale, dt)
+            x, fresh = tracker.step(x, prob, scale, dt, eligible=valid)
             valid = np.isfinite(x)
         points = [[{"x": float(v), "y": float(y), "fresh": bool(f), "scale": float(b) if f else None}
                    for v, y, show, f, b in zip(lane, rows, mask, update, uncertainty) if show]

@@ -1,0 +1,22 @@
+{
+  "height": 96,
+  "width": 160,
+  "rows": 18,
+  "slots": 8,
+  "channels": 24,
+  "decoder": "spatial",
+  "horizontal_bins": 24,
+  "backbone": "compact",
+  "restore": true,
+  "adaptive_fusion": true,
+  "learn_scale": true,
+  "epochs": 72,
+  "batch_size": 12,
+  "lr": 0.001,
+  "seed": 42,
+  "threads": 2,
+  "fog_probability": 0.5,
+  "flip_probability": 0.5,
+  "warmup_epochs": 5,
+  "row_metrics": true
+}

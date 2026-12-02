@@ -10,6 +10,11 @@ def validate(cfg):
         value = cfg.get(key)
         if type(value) is not int or value < minimum:
             raise ValueError(f"{key} must be an integer >= {minimum}")
+    warmup = cfg.get("warmup_epochs", 0)
+    if type(warmup) is not int or not 0 <= warmup < cfg["epochs"]:
+        raise ValueError("warmup_epochs must be an integer in [0, epochs)")
+    if type(cfg.get("row_metrics", False)) is not bool:
+        raise ValueError("row_metrics must be a boolean")
     for key in ("restore", "adaptive_fusion", "learn_scale"):
         if type(cfg.get(key)) is not bool:
             raise ValueError(f"{key} must be a boolean")

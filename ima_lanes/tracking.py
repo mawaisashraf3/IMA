@@ -10,13 +10,15 @@ class RowTracker:
         self.age = np.full(shape, 3, dtype=int)
         self.eye = np.eye(2)
 
-    def step(self, x, prob, scale, dt):
+    def step(self, x, prob, scale, dt, eligible=None):
         if not (0 < dt <= 1):
             raise ValueError("Tracker expects 0 < dt <= 1 second; reset at clip boundaries")
         a = np.array([[1, dt], [0, 1]])
         q = 0.01 * np.array([[dt**3 / 3, dt**2 / 2], [dt**2 / 2, dt]])
         existing = self.age <= 2
-        measured = (prob >= 0.5) & np.isfinite(x) & np.isfinite(scale)
+        if eligible is None:
+            eligible = prob >= 0.5
+        measured = eligible & np.isfinite(x) & np.isfinite(scale)
         self.state = self.state @ a.T
         self.cov = a @ self.cov @ a.T + q
         innovation = np.where(measured, x - self.state[..., 0], 0.0)

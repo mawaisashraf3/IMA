@@ -1,0 +1,177 @@
+{
+  "metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 44,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "frames": 12,
+  "ordered_slot_mae": 0.15346720814704895,
+  "mean_reliability": 0.0,
+  "empirical_within_one_scale": 0.5220588235294118,
+  "latency_ms_p50": 32.01769999941462,
+  "latency_ms_p95": 49.602580000100716,
+  "latency_scope": "model and NumPy decode, preloaded batch one, three warm-ups",
+  "parameters": 585403,
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 24,
+    "channels": 24,
+    "decoder": "moments",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 60,
+    "batch_size": 8,
+    "lr": 0.001,
+    "seed": 42,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5,
+    "warmup_epochs": 5,
+    "row_metrics": true
+  },
+  "selected_epoch": 43,
+  "device": "cpu",
+  "synthetic_fog_stress": false,
+  "per_frame": [
+    {
+      "image": "data/images_100k/100k/val/shard_000/b23f7012-fab06dac.jpg",
+      "group": "b23f7012",
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "labeled_rows": 1,
+      "abs_error": 0.1290808618068695
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b2a0648b-d8e126bc.jpg",
+      "group": "b2a0648b",
+      "counts": [
+        0,
+        0,
+        3
+      ],
+      "labeled_rows": 26,
+      "abs_error": 5.045375347137451
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b2d83b7b-9627ff87.jpg",
+      "group": "b2d83b7b",
+      "counts": [
+        0,
+        0,
+        1
+      ],
+      "labeled_rows": 2,
+      "abs_error": 0.41712188720703125
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b24ca67a-594d7d3c.jpg",
+      "group": "b24ca67a",
+      "counts": [
+        0,
+        0,
+        7
+      ],
+      "labeled_rows": 51,
+      "abs_error": 7.835284233093262
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b1e1a7b8-b397c445.jpg",
+      "group": "b1e1a7b8",
+      "counts": [
+        0,
+        0,
+        2
+      ],
+      "labeled_rows": 9,
+      "abs_error": 1.621841549873352
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b24380ab-855e9c00.jpg",
+      "group": "b24380ab",
+      "counts": [
+        0,
+        0,
+        1
+      ],
+      "labeled_rows": 3,
+      "abs_error": 0.5204693078994751
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b25ae6c0-311e72c2.jpg",
+      "group": "b25ae6c0",
+      "counts": [
+        0,
+        0,
+        2
+      ],
+      "labeled_rows": 17,
+      "abs_error": 3.7863337993621826
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b1f20aa0-6ef1db42.jpg",
+      "group": "b1f20aa0",
+      "counts": [
+        0,
+        0,
+        4
+      ],
+      "labeled_rows": 27,
+      "abs_error": 3.3277089595794678
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b270d8e4-0f565398.jpg",
+      "group": "b270d8e4",
+      "counts": [
+        0,
+        0,
+        7
+      ],
+      "labeled_rows": 48,
+      "abs_error": 9.066200256347656
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b25aac57-705d50ad.jpg",
+      "group": "b25aac57",
+      "counts": [
+        0,
+        0,
+        6
+      ],
+      "labeled_rows": 47,
+      "abs_error": 4.95480489730835
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b26cfcdc-2e290c42.jpg",
+      "group": "b26cfcdc",
+      "counts": [
+        0,
+        0,
+        3
+      ],
+      "labeled_rows": 10,
+      "abs_error": 1.5096938610076904
+    },
+    {
+      "image": "data/images_100k/100k/val/shard_000/b2156f8e-72e1547c.jpg",
+      "group": "b2156f8e",
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "labeled_rows": 31,
+      "abs_error": 3.5291645526885986
+    }
+  ]
+}

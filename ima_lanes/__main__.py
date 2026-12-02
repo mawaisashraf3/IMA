@@ -32,6 +32,10 @@ def main():
     for arg in ("checkpoint", "root", "val", "test", "output"):
         cmd.add_argument(arg)
     cmd.add_argument("--device", default="cpu")
+    cmd = subs.add_parser("structured-support", help="select contiguous lane support on validation and score held-out frames")
+    for arg in ("checkpoint", "root", "val", "test", "output"):
+        cmd.add_argument(arg)
+    cmd.add_argument("--device", default="cpu")
     cmd = subs.add_parser("predict")
     cmd.add_argument("checkpoint")
     cmd.add_argument("output")
@@ -39,6 +43,7 @@ def main():
     cmd.add_argument("--device", default="cpu")
     cmd.add_argument("--dt", type=float)
     cmd.add_argument("--overlays")
+    cmd.add_argument("--support-profile", help="Use a validation-selected profile for this checkpoint")
     cmd = subs.add_parser("advise")
     cmd.add_argument("reliability", type=float)
     cmd.add_argument("distance_km", type=float)
@@ -55,6 +60,11 @@ def main():
 
         save_manifest(args.output, convert(args.root, args.annotation, args.kind, args.domain,
                                          args.image_prefix))
+    elif args.command == "structured-support":
+        from .structured import evaluate_support
+
+        result = evaluate_support(args.checkpoint, args.root, args.val, args.test, args.output, args.device)
+        print(json.dumps(result["test"], indent=2))
     elif args.command == "operating-point":
         from .operating import compare_operating_points
 
@@ -76,7 +86,7 @@ def main():
             print(json.dumps(result["metrics"], indent=2))
         else:
             predict(args.checkpoint, args.images, args.output, args.device,
-                    args.dt, args.overlays)
+                    args.dt, args.overlays, args.support_profile)
 
 
 if __name__ == "__main__":

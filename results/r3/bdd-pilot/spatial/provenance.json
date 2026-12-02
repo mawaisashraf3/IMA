@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "height": 96,
+    "width": 160,
+    "rows": 18,
+    "slots": 24,
+    "channels": 24,
+    "decoder": "spatial",
+    "horizontal_bins": 24,
+    "backbone": "compact",
+    "restore": true,
+    "adaptive_fusion": true,
+    "learn_scale": true,
+    "epochs": 60,
+    "batch_size": 8,
+    "lr": 0.001,
+    "seed": 42,
+    "threads": 2,
+    "fog_probability": 0.5,
+    "flip_probability": 0.5,
+    "warmup_epochs": 5,
+    "row_metrics": true
+  },
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "device": "cpu",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "manifests": {
+    "train": {
+      "sha256": "9edb1ec12d803ded4dfaa6e19253bc1740787b5d912819504ecf9375cbe3545e",
+      "frames": 32
+    },
+    "val": {
+      "sha256": "512d8954c6a178a22aa629a6487bea2df3a3d19ff424f9a7ea286bc228c83c03",
+      "frames": 12
+    },
+    "test": {
+      "sha256": "39ced50b1fb8212425e6b631d1488692e4db2e994f3611cd6b0e53289f854be2",
+      "frames": 12
+    }
+  }
+}

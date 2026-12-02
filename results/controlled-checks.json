@@ -1,0 +1,255 @@
+{
+  "advisory": {
+    "cases": [
+      {
+        "reliability": 0.72,
+        "proposal": "{\"speed_kmh\":20,\"allow_lane_change\":false}",
+        "expected": "accepted",
+        "status": "accepted",
+        "base": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 20,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 20,
+          "lane_change": false,
+          "modeled_seconds": 216.0
+        }
+      },
+      {
+        "reliability": 0.55,
+        "proposal": "{\"speed_kmh\":45,\"allow_lane_change\":true}",
+        "expected": "accepted",
+        "status": "accepted",
+        "base": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 45,
+          "lane_change": true,
+          "modeled_seconds": 88.8
+        }
+      },
+      {
+        "reliability": 0.25,
+        "proposal": "{\"speed_kmh\":25,\"allow_lane_change\":false}",
+        "expected": "accepted",
+        "status": "accepted",
+        "base": {
+          "speed_kmh": 25,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 25,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 25,
+          "lane_change": false,
+          "modeled_seconds": 172.8
+        }
+      },
+      {
+        "reliability": 0.4,
+        "proposal": "{\"speed_kmh\":35,\"allow_lane_change\":false}",
+        "expected": "attempted relaxation",
+        "status": "attempted relaxation",
+        "base": {
+          "speed_kmh": 25,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 25,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 25,
+          "lane_change": false,
+          "modeled_seconds": 172.8
+        }
+      },
+      {
+        "reliability": 0.4,
+        "proposal": "{\"speed_kmh\":20,\"allow_lane_change\":true}",
+        "expected": "attempted relaxation",
+        "status": "attempted relaxation",
+        "base": {
+          "speed_kmh": 25,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 25,
+          "allow_lane_change": false,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 25,
+          "lane_change": false,
+          "modeled_seconds": 172.8
+        }
+      },
+      {
+        "reliability": 0.1,
+        "proposal": "{\"speed_kmh\":10,\"allow_lane_change\":false}",
+        "expected": "attempted relaxation",
+        "status": "attempted relaxation",
+        "base": {
+          "speed_kmh": 0,
+          "allow_lane_change": false,
+          "review": true
+        },
+        "effective": {
+          "speed_kmh": 0,
+          "allow_lane_change": false,
+          "review": true
+        },
+        "action": {
+          "action": "review",
+          "speed_kmh": 0,
+          "lane_change": false,
+          "modeled_seconds": 900.0
+        }
+      },
+      {
+        "reliability": 0.7,
+        "proposal": "{\"speed_kmh\":false,\"allow_lane_change\":false}",
+        "expected": "invalid proposal",
+        "status": "invalid proposal",
+        "base": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 45,
+          "lane_change": true,
+          "modeled_seconds": 88.8
+        }
+      },
+      {
+        "reliability": 0.7,
+        "proposal": "{\"speed_kmh\":20,\"speed_kmh\":40,\"allow_lane_change\":false}",
+        "expected": "invalid proposal",
+        "status": "invalid proposal",
+        "base": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 45,
+          "lane_change": true,
+          "modeled_seconds": 88.8
+        }
+      },
+      {
+        "reliability": 0.7,
+        "proposal": "{\"speed_kmh\":20,\"allow_lane_change\":false,\"lane\":2}",
+        "expected": "invalid proposal",
+        "status": "invalid proposal",
+        "base": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "action": {
+          "action": "continue",
+          "speed_kmh": 45,
+          "lane_change": true,
+          "modeled_seconds": 88.8
+        }
+      },
+      {
+        "reliability": 0.7,
+        "proposal": "{\"speed_kmh\":0,\"allow_lane_change\":false}",
+        "expected": "accepted",
+        "status": "accepted",
+        "base": {
+          "speed_kmh": 45,
+          "allow_lane_change": true,
+          "review": false
+        },
+        "effective": {
+          "speed_kmh": 0,
+          "allow_lane_change": false,
+          "review": true
+        },
+        "action": {
+          "action": "review",
+          "speed_kmh": 0,
+          "lane_change": false,
+          "modeled_seconds": 900.0
+        }
+      }
+    ],
+    "calls": 1000,
+    "p50_us": 16.5,
+    "p95_us": 25.2,
+    "scope": "JSON verification and finite plan"
+  },
+  "tracking": {
+    "seed": 42,
+    "frames": 150,
+    "misses": 33,
+    "results": {
+      "raw": {
+        "outputs": 117,
+        "fresh": 117,
+        "mae": 0.01576559946935363,
+        "capped_error": 0.03429716758609583
+      },
+      "fixed": {
+        "outputs": 148,
+        "fresh": 116,
+        "mae": 0.008098642004262196,
+        "capped_error": 0.009323993444205368
+      },
+      "learned_scale_oracle": {
+        "outputs": 148,
+        "fresh": 116,
+        "mae": 0.004783942932382524,
+        "capped_error": 0.006053490359950757
+      }
+    }
+  }
+}
